@@ -38,7 +38,7 @@ $tarefas=$pdo->query($sql)->fetchAll();require '../includes/header.php';
                         <td><?=date('d/m/Y',strtotime($t['prazo']))?></td>
                         <td><?=$t['prioridade']?></td>
                         <td><?=$t['status']?></td>
-                        <td><a class="btn gray" href="form.php?id=<?=$t['id']?>">Editar</a> <a class="btn red" href="excluir.php?id=<?=$t['id']?>">Excluir</a></td>
+                        <td><a class="btn gray" href="form.php?id=<?=$t['id']?>">Editar</a> <a class="btn red" href="excluir.php?id=<?=$t['id']?>" onclick="return confirmarExclusao(<?=htmlspecialchars(json_encode($t['titulo'], JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_TAG | JSON_HEX_QUOT), ENT_QUOTES, 'UTF-8')?>)">Excluir</a></td>
                     </tr>
                 <?php endforeach;?>
             </table>
